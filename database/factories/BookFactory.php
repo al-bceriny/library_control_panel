@@ -20,7 +20,7 @@ class BookFactory extends Factory
             'title' => $this->faker->sentence(3),
             'author' => $this->faker->name(),
             'category' => $this->faker->randomElement(['History', 'Programming', 'Science', 'Business']),
-            'price' => $this->faker->randomFloat(2, 5, 100),
+            'price' => $this->faker->randomFloat(2,0.1,25),
             'status' => $this->faker->randomElement(['available', 'borrowed']),
             'published_at' => $this->faker->date(),
         ];

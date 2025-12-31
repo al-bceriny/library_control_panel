@@ -24,12 +24,18 @@
                                     <th>Title</th>
                                     <th>Author</th>
                                     <th>Category</th>
-                                    <th>Price</th>
+                                    <th>Rental Price</th>
                                     <th>Status</th>
                                     <th>Published</th>
+                                    {{-- Actions just for admin --}}
                                     @if (request()->user()?->isAdmin())
                                         <th class="text-end">Actions</th>
                                     @endif
+                                    {{-- Borrow button for users --}}
+                                    @if (!request()->user()->isAdmin())
+                                        <th class="text-end">Borrow</th>
+                                    @endif
+
                                 </tr>
                             </thead>
 
@@ -52,17 +58,35 @@
                                         {{-- Actions edit + delete --}}
                                         @if (request()->user()?->isAdmin())
                                             <td class="text-end">
-                                                <a href="{{ route('dashboard.books.edit', $book) }}" class="btn btn-sm btn-outline-secondary">
+                                                <a href="{{ route('dashboard.books.edit', $book) }}"
+                                                    class="btn btn-sm btn-outline-secondary">
                                                     Edit
                                                 </a>
                                                 <form class="d-inline"
-                                                    action="{{ route('dashboard.books.destroy', $book) }}" method="POST">
+                                                    action="{{ route('dashboard.books.destroy', $book) }}"
+                                                    method="POST">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this book?')">
+                                                    <button class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('Delete this book?')">
                                                         Delete
                                                     </button>
                                                 </form>
+                                            </td>
+                                        @endif
+                                        {{-- Borrow button for users --}}
+                                        @if (!request()->user()->isAdmin())
+                                            <td class="text-end">
+                                                @if ($book->status === 'available')
+                                                    <form method="POST"
+                                                        action="{{ route('dashboard.borrow-requests.store', $book) }}"
+                                                        class="d-inline">
+                                                        @csrf
+                                                        <button class="btn btn-sm btn-primary">Request</button>
+                                                    </form>
+                                                @else
+                                                    <span class="text-muted">Not available</span>
+                                                @endif
                                             </td>
                                         @endif
                                     </tr>
