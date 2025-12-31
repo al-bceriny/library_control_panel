@@ -42,7 +42,7 @@
 
                     {{-- 2. Price --}}
                     <div class="col-md-4">
-                        <label class="form-label">Price</label>
+                        <label class="form-label">Rental Price</label>
                         <input type="number" name="price"
                             placeholder="Write The Price With USD $"
                             value="{{ old('price') }}"
@@ -73,7 +73,7 @@
                             class="form-control">
                     </div>
                 </div>
-                
+
                 {{-- ************************** --}}
                 <div class="mt-4 d-flex gap-2">
                     <button class="btn btn-primary">Add Book</button>

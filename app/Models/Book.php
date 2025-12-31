@@ -18,4 +18,14 @@ class Book extends Model
         'status',
         'published_at',
     ];
+
+    // Relationships
+    public function borrowRequests()
+    {
+        return $this->hasMany(BorrowRequest::class);
+    }
+
+
+
+    
 }

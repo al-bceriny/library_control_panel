@@ -58,7 +58,6 @@
             font-size: .85rem;
             color: #6b7280;
         }
-
     </style>
 </head>
 
@@ -75,25 +74,43 @@
             <div class="d-grid gap-2">
                 <a class="p-2 rounded {{ request()->is('dashboard/books*') }}"
                     href="{{ route('dashboard.books.index') }}">
-                    Books List
+                    📚 Books List
                 </a>
 
-                @if(request()->user()->isAdmin())
+                @if (request()->user()->isAdmin())
                     <a class="p-2 rounded {{ request()->is('dashboard/books/create*') }}"
                         href="{{ route('dashboard.books.create') }}">
                         ➕ Add a new Book
                     </a>
                 @endif
+
+                {{-- Borrow Request Link For Admin (ADNAN) --}}
+                @if (request()->user()->isAdmin())
+                    <a class="p-2 rounded {{ request()->is('dashboard/borrow-requests*') ? 'active' : '' }}"
+                        href="{{ route('dashboard.borrow-requests.index') }}">
+                        👨‍💻 Borrow Requests
+                    </a>
+                @endif
+
+                @if (!request()->user()->isAdmin())
+                    <a class="p-2 rounded {{ request()->is('dashboard/my-borrow-requests*') ? 'active' : '' }}"
+                        href="{{ route('dashboard.borrow-requests.my') }}">
+                        📚 My Borrow Requests
+                    </a>
+
+                @endif
+
             </div>
             <hr class="border-secondary my-4">
 
             <p class="mt-4">
                 {{-- Edit Button --}}
-            <button class="btn btn-outline-light w-100">
-                <x-dropdown-link :href="route('profile.edit')">
-                    {{ __('Edit Profile') }}
-                </x-dropdown-link>
-            </button>
+                <button class="btn btn-outline-light w-100">
+                    <x-dropdown-link :href="route('profile.edit')">
+                        {{ __('Edit Profile') }}
+                    </x-dropdown-link>
+                </button>
+                {{-- User Info Card --}}
             <div class="card text-white bg-secondary mb-3" style="max-width: 18rem;">
                 <div class="card-header">Welcome: {{ auth()->user()->name }}</div>
                 <div class="card-body">
@@ -127,8 +144,9 @@
                 <!-- الاسم + البحث -->
                 <div class="d-flex align-items-center gap-3">
 
-                    <form action="{{route('dashboard.books.index')}}" method="GET" class="d-flex" >
-                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" value="{{ request('search') }}" name="search">
+                    <form action="{{ route('dashboard.books.index') }}" method="GET" class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+                            value="{{ request('search') }}" name="search">
                         <button class="btn btn-outline-success" type="submit">Search</button>
                     </form>
                 </div>
@@ -136,7 +154,7 @@
 
             {{-- Alerts --}}
             <div class="px-4 pt-4">
-                @foreach (['success', 'warning', 'danger', 'info'] as $msg)
+                @foreach (['success', 'warning', 'danger', 'error', 'info'] as $msg)
                     @if (session($msg))
                         <div class="alert alert-{{ $msg }} alert-dismissible fade show" role="alert">
                             {{ session($msg) }}
@@ -155,4 +173,5 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

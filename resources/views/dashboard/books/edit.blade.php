@@ -42,7 +42,7 @@
 
                     {{-- 2. Price --}}
                     <div class="col-md-4">
-                        <label class="form-label">Price</label>
+                        <label class="form-label">Rental Price</label>
                         <input type="number" name="price"
                             value="{{ old('price', $book->price) }}"
                             class="form-control @error('price') is-invalid @enderror">
